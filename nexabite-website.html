@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexaBite — The AI Hospitality Operating System</title>
+<meta name="description" content="NexaBite is the world's first AI Hospitality Operating System for restaurants, cafés, resorts, hotel chains, airports and cruise hospitality.">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          navy: '#0A192F',
+          navy2: '#061020',
+          gold: '#D4AF37',
+          goldlight: '#F2D680',
+          ink: '#111111',
+          muted: '#5B6472',
+          line: '#E7E9EE',
+        },
+        fontFamily: {
+          display: ['"Space Grotesk"', 'sans-serif'],
+          body: ['Inter', 'sans-serif'],
+          mono: ['"IBM Plex Mono"', 'monospace'],
+        }
+      }
+    }
+  }
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0A192F; --navy2:#061020; --gold:#D4AF37; --goldlight:#F2D680;
+    --ink:#111111; --muted:#5B6472; --line:#E7E9EE;
+  }
+  html{ scroll-behavior:smooth; }
+  body{ font-family:'Inter',sans-serif; color:var(--ink); background:#fff; overflow-x:hidden; }
+  h1,h2,h3,h4,.font-display{ font-family:'Space Grotesk',sans-serif; }
+  .font-mono{ font-family:'IBM Plex Mono',monospace; }
+
+  ::selection{ background: var(--gold); color:#0A192F; }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{ opacity:0; transform: translateY(24px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-delay-1{ transition-delay:.08s; }
+  .reveal-delay-2{ transition-delay:.16s; }
+  .reveal-delay-3{ transition-delay:.24s; }
+  .reveal-delay-4{ transition-delay:.32s; }
+  .reveal-delay-5{ transition-delay:.40s; }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+
+  /* ---------- nav ---------- */
+  #nav{ transition: background-color .35s ease, border-color .35s ease, padding .35s ease; }
+  #nav.scrolled{ background: rgba(10,25,47,0.85); backdrop-filter: blur(14px); border-bottom:1px solid rgba(212,175,55,0.18); }
+
+  /* ---------- glass ---------- */
+  .glass-navy{ background: rgba(255,255,255,0.04); border:1px solid rgba(212,175,55,0.22); backdrop-filter: blur(16px); }
+  .glass-white{ background: rgba(255,255,255,0.7); border:1px solid var(--line); backdrop-filter: blur(10px); }
+
+  /* ---------- navy section backdrop mesh ---------- */
+  .mesh-navy{
+    background:
+      radial-gradient(900px 480px at 12% -10%, rgba(212,175,55,0.16), transparent 60%),
+      radial-gradient(700px 420px at 100% 10%, rgba(212,175,55,0.10), transparent 55%),
+      linear-gradient(180deg, var(--navy2), var(--navy) 40%, var(--navy2));
+  }
+  .grid-lines{
+    background-image:
+      linear-gradient(rgba(212,175,55,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(212,175,55,0.07) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 20%, black 40%, transparent 90%);
+  }
+
+  /* ---------- OS shell ---------- */
+  .os-shell{ border-radius:18px; overflow:hidden; box-shadow: 0 40px 90px -30px rgba(0,0,0,0.55); }
+  .os-chrome{ background: rgba(255,255,255,0.05); border-bottom:1px solid rgba(212,175,55,0.18); }
+  .os-dot{ width:6px; height:6px; border-radius:50%; background: var(--gold); box-shadow:0 0 0 0 rgba(212,175,55,.55); animation: pulseDot 2s infinite; }
+  @keyframes pulseDot{ 0%{box-shadow:0 0 0 0 rgba(212,175,55,.55);} 70%{box-shadow:0 0 0 7px rgba(212,175,55,0);} 100%{box-shadow:0 0 0 0 rgba(212,175,55,0);} }
+
+  .float-slow{ animation: floatY 7s ease-in-out infinite; }
+  .float-slow2{ animation: floatY 8.5s ease-in-out infinite; animation-delay: -3s; }
+  @keyframes floatY{ 0%,100%{ transform: translateY(0);} 50%{ transform: translateY(-14px);} }
+
+  .os-tab{ transition: all .25s ease; }
+  .os-tab.active{ background: rgba(212,175,55,0.14); border-color: rgba(212,175,55,0.5); color:var(--goldlight); }
+
+  /* ---------- cards ---------- */
+  .card-hover{ transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+  .card-hover:hover{ transform: translateY(-5px); box-shadow: 0 22px 50px -24px rgba(10,25,47,0.28); border-color: var(--gold); }
+
+  .navy-card-hover{ transition: transform .3s ease, border-color .3s ease, background-color .3s ease; }
+  .navy-card-hover:hover{ transform: translateY(-5px); border-color: rgba(212,175,55,0.55); background-color: rgba(255,255,255,0.06); }
+
+  /* ---------- buttons ---------- */
+  .btn-gold{ background: linear-gradient(180deg, var(--goldlight), var(--gold)); color:#0A192F; transition: filter .2s ease, transform .2s ease; }
+  .btn-gold:hover{ filter:brightness(1.08); transform: translateY(-1px); }
+  .btn-outline-navy{ border:1px solid rgba(10,25,47,0.18); color:var(--navy); transition: all .2s ease; }
+  .btn-outline-navy:hover{ border-color:var(--navy); background: rgba(10,25,47,0.04); }
+  .btn-outline-gold{ border:1px solid rgba(212,175,55,0.45); color:var(--goldlight); transition: all .2s ease; }
+  .btn-outline-gold:hover{ border-color: var(--gold); background: rgba(212,175,55,0.08); }
+
+  /* ---------- journey ---------- */
+  .journey-track::-webkit-scrollbar{ height:6px; }
+  .journey-track::-webkit-scrollbar-thumb{ background: rgba(212,175,55,0.4); border-radius:99px; }
+  .journey-track{ scroll-snap-type:x proximity; }
+  .journey-step{ scroll-snap-align:start; }
+
+  /* ---------- comparison table ---------- */
+  .cmp-row:nth-child(even){ background: #FAFAFB; }
+  .cmp-nexabite-col{ background: linear-gradient(180deg, rgba(212,175,55,0.10), rgba(212,175,55,0.03)); }
+
+  /* ---------- counters ---------- */
+  .stat-num{ font-variant-numeric: tabular-nums; }
+
+  /* ---------- mobile menu ---------- */
+  #mobileMenu{ transition: max-height .35s ease, opacity .3s ease; }
+
+  a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+    outline:2px solid var(--gold); outline-offset:2px; border-radius:4px;
+  }
+
+  ::-webkit-scrollbar{ width:9px; }
+  ::-webkit-scrollbar-thumb{ background: rgba(10,25,47,0.18); border-radius:99px; }
+</style>
+</head>
+<body class="bg-white">
+
+<!-- ============================================================ NAV ============================================================ -->
+<nav id="nav" class="fixed top-0 left-0 right-0 z-50 px-6 md:px-10">
+  <div class="max-w-7xl mx-auto flex items-center justify-between h-[72px]">
+    <a href="#top" class="flex items-center gap-2.5">
+      <span class="w-8 h-8 rounded-lg border border-[var(--gold)]/50 flex items-center justify-center">
+        <span class="w-2 h-2 rounded-full bg-[var(--gold)]"></span>
+      </span>
+      <span class="font-display text-lg font-semibold tracking-wide text-white">NexaBite</span>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-9 font-medium text-sm text-white/80">
+      <a href="#product" class="hover:text-[var(--goldlight)] transition">Product</a>
+      <a href="#solutions" class="hover:text-[var(--goldlight)] transition">Solutions</a>
+      <a href="#industries" class="hover:text-[var(--goldlight)] transition">Industries</a>
+      <a href="#trial" class="hover:text-[var(--goldlight)] transition">Trial</a>
+      <a href="#about" class="hover:text-[var(--goldlight)] transition">About</a>
+      <a href="#contact" class="hover:text-[var(--goldlight)] transition">Contact</a>
+    </div>
+
+    <div class="hidden lg:flex items-center gap-3">
+      <a href="#contact" class="btn-outline-gold rounded-full px-5 py-2 text-sm font-semibold">Book a Demo</a>
+    </div>
+
+    <button id="menuBtn" class="lg:hidden w-9 h-9 flex items-center justify-center text-white" aria-label="Open menu">
+      <svg id="iconMenu" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg id="iconClose" class="hidden" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+
+  <div id="mobileMenu" class="lg:hidden max-h-0 opacity-0 overflow-hidden">
+    <div class="glass-navy rounded-2xl mx-1 mb-3 px-6 py-5 flex flex-col gap-4 text-white/85 font-medium">
+      <a href="#product" class="mobile-link">Product</a>
+      <a href="#solutions" class="mobile-link">Solutions</a>
+      <a href="#industries" class="mobile-link">Industries</a>
+      <a href="#trial" class="mobile-link">Trial</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <a href="#contact" class="btn-gold rounded-full px-5 py-2.5 text-sm font-semibold text-center mt-1">Book a Demo</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================================================ HERO ============================================================ -->
+<header id="top" class="relative mesh-navy pt-40 pb-28 md:pt-48 md:pb-40 px-6 md:px-10 overflow-hidden">
+  <div class="grid-lines absolute inset-0"></div>
+  <div class="max-w-7xl mx-auto relative">
+    <div class="max-w-3xl">
+      <p class="reveal in font-mono text-[11px] tracking-[0.3em] text-[var(--goldlight)] uppercase mb-6">World's First AI Hospitality Operating System</p>
+      <h1 class="reveal in font-display text-white text-[2.6rem] leading-[1.08] sm:text-6xl md:text-7xl font-semibold tracking-tight">
+        The future of<br>hospitality starts here.
+      </h1>
+      <p class="reveal in reveal-delay-1 text-white/70 text-lg md:text-xl mt-7 max-w-xl leading-relaxed">
+        NexaBite transforms guest experiences, restaurant operations, and hotel management with artificial intelligence — one operating system for every property.
+      </p>
+      <div class="reveal in reveal-delay-2 flex flex-wrap gap-3.5 mt-10">
+        <a href="#contact" class="btn-gold rounded-full px-7 py-3.5 text-sm font-semibold">Book a Demo</a>
+        <a href="#trial" class="btn-outline-gold rounded-full px-7 py-3.5 text-sm font-semibold">Start 15-Day Trial</a>
+        <a href="#preview" class="rounded-full px-7 py-3.5 text-sm font-semibold text-white/85 flex items-center gap-2 hover:text-white transition">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Watch Product Demo
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- floating dashboard mockup -->
+  <div class="reveal in reveal-delay-3 max-w-5xl mx-auto mt-20 relative">
+    <div class="os-shell glass-navy float-slow">
+      <div class="os-chrome flex items-center gap-2 px-5 py-3.5">
+        <span class="os-dot"></span>
+        <span class="font-mono text-[11px] text-white/60 tracking-wide">nexabite-os / owner-dashboard</span>
+      </div>
+      <div class="p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="glass-navy rounded-xl p-4">
+          <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Revenue Today</p>
+          <p class="font-display text-white text-2xl font-semibold mt-1.5">₹4,82,300</p>
+          <p class="text-[11px] text-[var(--goldlight)] mt-1">▲ 18.4%</p>
+        </div>
+        <div class="glass-navy rounded-xl p-4">
+          <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Live Orders</p>
+          <p class="font-display text-white text-2xl font-semibold mt-1.5">126</p>
+          <p class="text-[11px] text-[var(--goldlight)] mt-1">▲ 9.1%</p>
+        </div>
+        <div class="glass-navy rounded-xl p-4">
+          <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Guest Satisfaction</p>
+          <p class="font-display text-white text-2xl font-semibold mt-1.5">4.9 / 5</p>
+          <p class="text-[11px] text-[var(--goldlight)] mt-1">▲ 0.3</p>
+        </div>
+        <div class="glass-navy rounded-xl p-4">
+          <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest">AI Suggestions</p>
+          <p class="font-display text-white text-2xl font-semibold mt-1.5">12 New</p>
+          <p class="text-[11px] text-white/50 mt-1">Reviewed daily</p>
+        </div>
+      </div>
+    </div>
+    <div class="hidden md:block float-slow2 absolute -right-6 -bottom-10 glass-navy rounded-2xl px-5 py-4 w-56">
+      <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest">AI Concierge</p>
+      <p class="text-white/85 text-sm mt-2 leading-snug">"Guests in Suite 504 usually order dessert after mains — pairing suggested."</p>
+    </div>
+  </div>
+</header>
+
+<!-- ============================================================ LIVE PRODUCT PREVIEW ============================================================ -->
+<section id="preview" class="py-24 md:py-32 px-6 md:px-10 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-[var(--gold)] uppercase mb-4">Live Product Preview</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-tight text-[var(--navy)]">One system. Every screen your business runs on.</h2>
+    </div>
+
+    <div class="reveal reveal-delay-1 mt-14">
+      <div class="flex flex-wrap gap-2 mb-6" id="osTabs">
+        <button data-tab="customer" class="os-tab active border border-[var(--line)] rounded-full px-4 py-2 text-xs font-semibold text-[var(--navy)]">Customer App</button>
+        <button data-tab="chat" class="os-tab border border-[var(--line)] rounded-full px-4 py-2 text-xs font-semibold text-[var(--navy)]">AI Chat</button>
+        <button data-tab="kitchen" class="os-tab border border-[var(--line)] rounded-full px-4 py-2 text-xs font-semibold text-[var(--navy)]">Kitchen Dashboard</button>
+        <button data-tab="owner" class="os-tab border border-[var(--line)] rounded-full px-4 py-2 text-xs font-semibold text-[var(--navy)]">Owner Dashboard</button>
+        <button data-tab="analytics" class="os-tab border border-[var(--line)] rounded-full px-4 py-2 text-xs font-semibold text-[var(--navy)]">Analytics</button>
+      </div>
+
+      <div class="os-shell mesh-navy">
+        <div class="os-chrome flex items-center gap-2 px-5 py-3.5">
+          <span class="os-dot"></span>
+          <span id="osChromeLabel" class="font-mono text-[11px] text-white/60 tracking-wide">nexabite-os / customer-app</span>
+        </div>
+
+        <div class="p-6 md:p-10 min-h-[340px]">
+          <!-- Customer App -->
+          <div data-panel="customer" class="tab-panel grid md:grid-cols-3 gap-4">
+            <div class="glass-navy rounded-xl p-4 md:col-span-1">
+              <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest mb-3">Suite 504</p>
+              <p class="text-white font-display text-lg">Good evening,<br>Mr. Rao</p>
+              <p class="text-white/50 text-xs mt-2">Curated for your palate</p>
+            </div>
+            <div class="glass-navy rounded-xl p-4 md:col-span-2">
+              <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest mb-3">AI Recommended</p>
+              <div class="flex items-center justify-between">
+                <div>
+                  <p class="text-white font-display">Wagyu Tenderloin Reserve</p>
+                  <p class="text-white/50 text-xs mt-1">96% match · Truffle jus, bone marrow</p>
+                </div>
+                <span class="font-mono text-[var(--goldlight)] text-sm">₹1,650</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Chat -->
+          <div data-panel="chat" class="tab-panel hidden grid md:grid-cols-2 gap-4">
+            <div class="glass-navy rounded-xl p-4">
+              <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest mb-3">Guest</p>
+              <p class="text-white/85 text-sm">"Do you have gluten-free options for dinner?"</p>
+            </div>
+            <div class="glass-navy rounded-xl p-4 border border-[var(--gold)]/30">
+              <p class="font-mono text-[10px] text-[var(--goldlight)] uppercase tracking-widest mb-3">NexaBite AI</p>
+              <p class="text-white/85 text-sm">"Yes — 4 gluten-free dinner dishes tonight. Shall I show the Tandoori Lobster Tail?"</p>
+            </div>
+          </div>
+
+          <!-- Kitchen Dashboard -->
+          <div data-panel="kitchen" class="tab-panel hidden grid grid-cols-3 gap-3">
+            <div class="glass-navy rounded-xl p-4"><p class="font-mono text-[10px] text-white/50 uppercase">Queued</p><p class="text-white font-display text-2xl mt-1">08</p></div>
+            <div class="glass-navy rounded-xl p-4 border border-[var(--gold)]/30"><p class="font-mono text-[10px] text-[var(--goldlight)] uppercase">Preparing</p><p class="text-white font-display text-2xl mt-1">05</p></div>
+            <div class="glass-navy rounded-xl p-4"><p class="font-mono text-[10px] text-white/50 uppercase">Ready</p><p class="text-white font-display text-2xl mt-1">03</p></div>
+            <div class="glass-navy rounded-xl p-4 col-span-3">
+              <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest mb-2">Avg. Ticket Time</p>
+              <p class="text-white font-display text-xl">11 min 40 sec <span class="text-[var(--goldlight)] text-xs font-mono ml-2">▼ 2m 10s vs last week</span></p>
+            </div>
+          </div>
+
+          <!-- Owner Dashboard -->
+          <div data-panel="owner" class="tab-panel hidden grid md:grid-cols-2 gap-4">
+            <div class="glass-navy rounded-xl p-4">
+              <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest mb-2">Sales Growth — 6 Months</p>
+              <svg viewBox="0 0 300 90" class="w-full h-20">
+                <polyline points="0,70 50,60 100,64 150,42 200,48 250,20 300,14" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div class="glass-navy rounded-xl p-4">
+              <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest mb-3">AI Suggestions</p>
+              <p class="text-white/85 text-sm leading-relaxed">"Weekend brunch demand is trending up 22% — consider extending kitchen hours by 45 minutes."</p>
+            </div>
+          </div>
+
+          <!-- Analytics -->
+          <div data-panel="analytics" class="tab-panel hidden grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div class="glass-navy rounded-xl p-4"><p class="font-mono text-[10px] text-white/50 uppercase">Peak Hour</p><p class="text-white font-display text-lg mt-1">8–9 PM</p></div>
+            <div class="glass-navy rounded-xl p-4"><p class="font-mono text-[10px] text-white/50 uppercase">Repeat Guests</p><p class="text-white font-display text-lg mt-1">64%</p></div>
+            <div class="glass-navy rounded-xl p-4"><p class="font-mono text-[10px] text-white/50 uppercase">Avg. Order Value</p><p class="text-white font-display text-lg mt-1">₹2,140</p></div>
+            <div class="glass-navy rounded-xl p-4"><p class="font-mono text-[10px] text-white/50 uppercase">Branches Live</p><p class="text-white font-display text-lg mt-1">14</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ WHY NEXABITE ============================================================ -->
+<section class="py-24 md:py-32 px-6 md:px-10 bg-[#FAFAFB]">
+  <div class="max-w-7xl mx-auto">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-[var(--gold)] uppercase mb-4">Why NexaBite</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-tight text-[var(--navy)]">Six AI systems, working as one.</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
+      <div class="reveal card-hover bg-white border border-[var(--line)] rounded-2xl p-7">
+        <div class="w-10 h-10 rounded-lg bg-[var(--navy)] flex items-center justify-center mb-5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8"><path d="M4 4h16v12H7l-3 3z"/></svg>
+        </div>
+        <h3 class="font-display text-lg font-semibold text-[var(--navy)]">AI Waiter</h3>
+        <p class="text-[var(--muted)] text-sm mt-2 leading-relaxed">Takes orders, answers menu questions, and upsells the right pairing at the right moment.</p>
+      </div>
+      <div class="reveal reveal-delay-1 card-hover bg-white border border-[var(--line)] rounded-2xl p-7">
+        <div class="w-10 h-10 rounded-lg bg-[var(--navy)] flex items-center justify-center mb-5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8"><path d="M12 3a7 7 0 00-7 7c0 4 3 6 3 9h8c0-3 3-5 3-9a7 7 0 00-7-7z"/></svg>
+        </div>
+        <h3 class="font-display text-lg font-semibold text-[var(--navy)]">AI Concierge</h3>
+        <p class="text-[var(--muted)] text-sm mt-2 leading-relaxed">Answers guest requests instantly — pool hours, housekeeping, reservations — in their language.</p>
+      </div>
+      <div class="reveal reveal-delay-2 card-hover bg-white border border-[var(--line)] rounded-2xl p-7">
+        <div class="w-10 h-10 rounded-lg bg-[var(--navy)] flex items-center justify-center mb-5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8"><path d="M4 20V10M12 20V4M20 20v-7"/></svg>
+        </div>
+        <h3 class="font-display text-lg font-semibold text-[var(--navy)]">AI Revenue Intelligence</h3>
+        <p class="text-[var(--muted)] text-sm mt-2 leading-relaxed">Spots pricing and demand patterns across every branch, then recommends what to act on.</p>
+      </div>
+      <div class="reveal card-hover bg-white border border-[var(--line)] rounded-2xl p-7">
+        <div class="w-10 h-10 rounded-lg bg-[var(--navy)] flex items-center justify-center mb-5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8"><path d="M12 2l2.5 6.5L21 11l-6.5 2.5L12 20l-2.5-6.5L3 11l6.5-2.5z"/></svg>
+        </div>
+        <h3 class="font-display text-lg font-semibold text-[var(--navy)]">AI Food Recommendation</h3>
+        <p class="text-[var(--muted)] text-sm mt-2 leading-relaxed">Learns individual taste over time and ranks the menu differently for every guest.</p>
+      </div>
+      <div class="reveal reveal-delay-1 card-hover bg-white border border-[var(--line)] rounded-2xl p-7">
+        <div class="w-10 h-10 rounded-lg bg-[var(--navy)] flex items-center justify-center mb-5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8"><path d="M5 8h14M5 8a2 2 0 012-2h6l2 2M5 8v10a2 2 0 002 2h4M13 22l6-6M13 22v-6h6"/></svg>
+        </div>
+        <h3 class="font-display text-lg font-semibold text-[var(--navy)]">AI Translation</h3>
+        <p class="text-[var(--muted)] text-sm mt-2 leading-relaxed">Menus, chat, and receipts render instantly in the guest's language — no manual setup.</p>
+      </div>
+      <div class="reveal reveal-delay-2 card-hover bg-white border border-[var(--line)] rounded-2xl p-7">
+        <div class="w-10 h-10 rounded-lg bg-[var(--navy)] flex items-center justify-center mb-5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        </div>
+        <h3 class="font-display text-lg font-semibold text-[var(--navy)]">AI Business Analytics</h3>
+        <p class="text-[var(--muted)] text-sm mt-2 leading-relaxed">Every branch, every shift, one live report — built for owners, not analysts.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ PRODUCT MODULES ============================================================ -->
+<section id="product" class="py-24 md:py-32 px-6 md:px-10 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-[var(--gold)] uppercase mb-4">Product Modules</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-tight text-[var(--navy)]">Every role, its own workspace.</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+      <div class="reveal card-hover border border-[var(--line)] rounded-2xl p-6"><p class="font-mono text-xs text-[var(--gold)] mb-3">01</p><h3 class="font-display font-semibold text-[var(--navy)]">Customer Experience</h3><p class="text-[var(--muted)] text-sm mt-2">Guest-facing ordering, requests, and payments.</p></div>
+      <div class="reveal reveal-delay-1 card-hover border border-[var(--line)] rounded-2xl p-6"><p class="font-mono text-xs text-[var(--gold)] mb-3">02</p><h3 class="font-display font-semibold text-[var(--navy)]">Restaurant Management</h3><p class="text-[var(--muted)] text-sm mt-2">Menus, pricing, tables, and staff in one place.</p></div>
+      <div class="reveal reveal-delay-2 card-hover border border-[var(--line)] rounded-2xl p-6"><p class="font-mono text-xs text-[var(--gold)] mb-3">03</p><h3 class="font-display font-semibold text-[var(--navy)]">Kitchen Dashboard</h3><p class="text-[var(--muted)] text-sm mt-2">Live ticket queue synced the moment an order lands.</p></div>
+      <div class="reveal reveal-delay-3 card-hover border border-[var(--line)] rounded-2xl p-6"><p class="font-mono text-xs text-[var(--gold)] mb-3">04</p><h3 class="font-display font-semibold text-[var(--navy)]">Waiter Dashboard</h3><p class="text-[var(--muted)] text-sm mt-2">Table status and service requests, at a glance.</p></div>
+      <div class="reveal card-hover border border-[var(--line)] rounded-2xl p-6"><p class="font-mono text-xs text-[var(--gold)] mb-3">05</p><h3 class="font-display font-semibold text-[var(--navy)]">Manager Dashboard</h3><p class="text-[var(--muted)] text-sm mt-2">Shift performance and staffing, in real time.</p></div>
+      <div class="reveal reveal-delay-1 card-hover border border-[var(--line)] rounded-2xl p-6"><p class="font-mono text-xs text-[var(--gold)] mb-3">06</p><h3 class="font-display font-semibold text-[var(--navy)]">Owner Dashboard</h3><p class="text-[var(--muted)] text-sm mt-2">Revenue, growth, and AI suggestions on one screen.</p></div>
+      <div class="reveal reveal-delay-2 card-hover border border-[var(--line)] rounded-2xl p-6"><p class="font-mono text-xs text-[var(--gold)] mb-3">07</p><h3 class="font-display font-semibold text-[var(--navy)]">Multi-Branch Management</h3><p class="text-[var(--muted)] text-sm mt-2">Compare and control every property from one login.</p></div>
+      <div class="reveal reveal-delay-3 card-hover border border-[var(--line)] rounded-2xl p-6"><p class="font-mono text-xs text-[var(--gold)] mb-3">08</p><h3 class="font-display font-semibold text-[var(--navy)]">Cloud Platform</h3><p class="text-[var(--muted)] text-sm mt-2">Secure infrastructure that scales with every new branch.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ AI SECTION ============================================================ -->
+<section class="py-24 md:py-32 px-6 md:px-10 mesh-navy relative overflow-hidden">
+  <div class="grid-lines absolute inset-0"></div>
+  <div class="max-w-7xl mx-auto relative">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-[var(--goldlight)] uppercase mb-4">Artificial Intelligence</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-tight text-white">Built for hospitality, not retrofitted for it.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5 mt-14">
+      <div class="reveal navy-card-hover glass-navy rounded-2xl p-6 flex items-start gap-4">
+        <span class="font-mono text-[var(--goldlight)] text-sm mt-0.5">＋</span>
+        <p class="text-white/85 text-lg font-display">AI learns customer preferences.</p>
+      </div>
+      <div class="reveal reveal-delay-1 navy-card-hover glass-navy rounded-2xl p-6 flex items-start gap-4">
+        <span class="font-mono text-[var(--goldlight)] text-sm mt-0.5">＋</span>
+        <p class="text-white/85 text-lg font-display">AI predicts demand.</p>
+      </div>
+      <div class="reveal reveal-delay-2 navy-card-hover glass-navy rounded-2xl p-6 flex items-start gap-4">
+        <span class="font-mono text-[var(--goldlight)] text-sm mt-0.5">＋</span>
+        <p class="text-white/85 text-lg font-display">AI recommends food.</p>
+      </div>
+      <div class="reveal reveal-delay-3 navy-card-hover glass-navy rounded-2xl p-6 flex items-start gap-4">
+        <span class="font-mono text-[var(--goldlight)] text-sm mt-0.5">＋</span>
+        <p class="text-white/85 text-lg font-display">AI increases revenue.</p>
+      </div>
+      <div class="reveal reveal-delay-4 navy-card-hover glass-navy rounded-2xl p-6 flex items-start gap-4 md:col-span-2">
+        <span class="font-mono text-[var(--goldlight)] text-sm mt-0.5">＋</span>
+        <p class="text-white/85 text-lg font-display">AI reduces waiting time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CUSTOMER JOURNEY ============================================================ -->
+<section id="solutions" class="py-24 md:py-32 bg-[#FAFAFB]">
+  <div class="max-w-7xl mx-auto px-6 md:px-10">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-[var(--gold)] uppercase mb-4">Customer Journey</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-tight text-[var(--navy)]">Nine steps. Zero friction.</h2>
+    </div>
+  </div>
+
+  <div class="reveal reveal-delay-1 journey-track mt-14 overflow-x-auto px-6 md:px-10">
+    <div class="flex gap-4 w-max pb-4">
+      <!-- steps -->
+      <div class="journey-step w-52 bg-white border border-[var(--line)] rounded-2xl p-5 shrink-0"><p class="font-mono text-xs text-[var(--gold)]">01</p><p class="font-display font-semibold text-[var(--navy)] mt-2">Guest arrives</p></div>
+      <div class="journey-step w-52 bg-white border border-[var(--line)] rounded-2xl p-5 shrink-0"><p class="font-mono text-xs text-[var(--gold)]">02</p><p class="font-display font-semibold text-[var(--navy)] mt-2">Scans QR</p></div>
+      <div class="journey-step w-52 bg-white border border-[var(--line)] rounded-2xl p-5 shrink-0"><p class="font-mono text-xs text-[var(--gold)]">03</p><p class="font-display font-semibold text-[var(--navy)] mt-2">AI welcomes</p></div>
+      <div class="journey-step w-52 bg-white border border-[var(--line)] rounded-2xl p-5 shrink-0"><p class="font-mono text-xs text-[var(--gold)]">04</p><p class="font-display font-semibold text-[var(--navy)] mt-2">Personalized menu</p></div>
+      <div class="journey-step w-52 bg-white border border-[var(--line)] rounded-2xl p-5 shrink-0"><p class="font-mono text-xs text-[var(--gold)]">05</p><p class="font-display font-semibold text-[var(--navy)] mt-2">Orders</p></div>
+      <div class="journey-step w-52 bg-white border border-[var(--line)] rounded-2xl p-5 shrink-0"><p class="font-mono text-xs text-[var(--gold)]">06</p><p class="font-display font-semibold text-[var(--navy)] mt-2">Kitchen receives</p></div>
+      <div class="journey-step w-52 bg-white border border-[var(--line)] rounded-2xl p-5 shrink-0"><p class="font-mono text-xs text-[var(--gold)]">07</p><p class="font-display font-semibold text-[var(--navy)] mt-2">Waiter serves</p></div>
+      <div class="journey-step w-52 bg-white border border-[var(--line)] rounded-2xl p-5 shrink-0"><p class="font-mono text-xs text-[var(--gold)]">08</p><p class="font-display font-semibold text-[var(--navy)] mt-2">Payment</p></div>
+      <div class="journey-step w-52 bg-white border border-[var(--gold)] rounded-2xl p-5 shrink-0"><p class="font-mono text-xs text-[var(--gold)]">09</p><p class="font-display font-semibold text-[var(--navy)] mt-2">Feedback</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ OWNER DASHBOARD (STATS) ============================================================ -->
+<section class="py-24 md:py-32 px-6 md:px-10 mesh-navy relative overflow-hidden">
+  <div class="grid-lines absolute inset-0"></div>
+  <div class="max-w-7xl mx-auto relative">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-[var(--goldlight)] uppercase mb-4">Owner Dashboard</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-tight text-white">Every number an owner needs. Nothing they don't.</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mt-14">
+      <div class="reveal navy-card-hover glass-navy rounded-2xl p-7">
+        <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Revenue</p>
+        <p class="font-display text-white text-3xl font-semibold mt-2 stat-num" data-count="4823000" data-prefix="₹">₹0</p>
+      </div>
+      <div class="reveal reveal-delay-1 navy-card-hover glass-navy rounded-2xl p-7">
+        <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Orders</p>
+        <p class="font-display text-white text-3xl font-semibold mt-2 stat-num" data-count="18420">0</p>
+      </div>
+      <div class="reveal reveal-delay-2 navy-card-hover glass-navy rounded-2xl p-7">
+        <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Peak Hours</p>
+        <p class="font-display text-white text-3xl font-semibold mt-2">8–9 PM</p>
+      </div>
+      <div class="reveal reveal-delay-3 navy-card-hover glass-navy rounded-2xl p-7">
+        <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Guest Satisfaction</p>
+        <p class="font-display text-white text-3xl font-semibold mt-2">4.9 / 5</p>
+      </div>
+      <div class="reveal reveal-delay-4 navy-card-hover glass-navy rounded-2xl p-7">
+        <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest">AI Suggestions</p>
+        <p class="font-display text-white text-3xl font-semibold mt-2 stat-num" data-count="12">0</p>
+      </div>
+      <div class="reveal reveal-delay-5 navy-card-hover glass-navy rounded-2xl p-7">
+        <p class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Sales Growth</p>
+        <p class="font-display text-white text-3xl font-semibold mt-2 stat-num" data-count="184" data-suffix="%">0%</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ INDUSTRIES ============================================================ -->
+<section id="industries" class="py-24 md:py-32 px-6 md:px-10 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-[var(--gold)] uppercase mb-4">Industries</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-tight text-[var(--navy)]">Built for every kind of hospitality.</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+      <div class="reveal card-hover border border-[var(--line)] rounded-2xl p-6 text-center"><p class="font-display font-semibold text-[var(--navy)]">Restaurants</p></div>
+      <div class="reveal reveal-delay-1 card-hover border border-[var(--line)] rounded-2xl p-6 text-center"><p class="font-display font-semibold text-[var(--navy)]">Luxury Hotels</p></div>
+      <div class="reveal reveal-delay-2 card-hover border border-[var(--line)] rounded-2xl p-6 text-center"><p class="font-display font-semibold text-[var(--navy)]">Resorts</p></div>
+      <div class="reveal reveal-delay-3 card-hover border border-[var(--line)] rounded-2xl p-6 text-center"><p class="font-display font-semibold text-[var(--navy)]">Hotel Chains</p></div>
+      <div class="reveal card-hover border border-[var(--line)] rounded-2xl p-6 text-center"><p class="font-display font-semibold text-[var(--navy)]">Cruise Ships</p></div>
+      <div class="reveal reveal-delay-1 card-hover border border-[var(--line)] rounded-2xl p-6 text-center"><p class="font-display font-semibold text-[var(--navy)]">Airports</p></div>
+      <div class="reveal reveal-delay-2 card-hover border border-[var(--line)] rounded-2xl p-6 text-center"><p class="font-display font-semibold text-[var(--navy)]">Corporate Dining</p></div>
+      <div class="reveal reveal-delay-3 card-hover border border-dashed border-[var(--gold)] rounded-2xl p-6 text-center flex items-center justify-center"><p class="font-display text-sm text-[var(--gold)]">+ more soon</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ WHY CHOOSE NEXABITE (COMPARISON) ============================================================ -->
+<section class="py-24 md:py-32 px-6 md:px-10 bg-[#FAFAFB]">
+  <div class="max-w-7xl mx-auto">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-[var(--gold)] uppercase mb-4">Why Choose NexaBite</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-tight text-[var(--navy)]">Not a menu. Not a POS. An operating system.</h2>
+    </div>
+
+    <div class="reveal reveal-delay-1 mt-14 overflow-x-auto">
+      <table class="w-full min-w-[720px] bg-white border border-[var(--line)] rounded-2xl overflow-hidden">
+        <thead>
+          <tr class="text-left border-b border-[var(--line)]">
+            <th class="p-5 font-display text-[var(--navy)] font-semibold">Capability</th>
+            <th class="p-5 font-display text-[var(--muted)] font-semibold text-center">Paper Menu</th>
+            <th class="p-5 font-display text-[var(--muted)] font-semibold text-center">Basic QR Menu</th>
+            <th class="p-5 font-display text-[var(--muted)] font-semibold text-center">Traditional POS</th>
+            <th class="p-5 font-display text-[var(--navy)] font-semibold text-center cmp-nexabite-col">NexaBite</th>
+          </tr>
+        </thead>
+        <tbody class="text-sm">
+          <tr class="cmp-row border-b border-[var(--line)]">
+            <td class="p-5 text-[var(--navy)] font-medium">AI personalization</td>
+            <td class="p-5 text-center text-red-400">✕</td><td class="p-5 text-center text-red-400">✕</td><td class="p-5 text-center text-red-400">✕</td>
+            <td class="p-5 text-center text-[var(--gold)] font-semibold cmp-nexabite-col">✓</td>
+          </tr>
+          <tr class="cmp-row border-b border-[var(--line)]">
+            <td class="p-5 text-[var(--navy)] font-medium">Real-time kitchen sync</td>
+            <td class="p-5 text-center text-red-400">✕</td><td class="p-5 text-center text-red-400">✕</td><td class="p-5 text-center text-[var(--muted)]">Partial</td>
+            <td class="p-5 text-center text-[var(--gold)] font-semibold cmp-nexabite-col">✓</td>
+          </tr>
+          <tr class="cmp-row border-b border-[var(--line)]">
+            <td class="p-5 text-[var(--navy)] font-medium">Multi-language menus</td>
+            <td class="p-5 text-center text-red-400">✕</td><td class="p-5 text-center text-[var(--muted)]">Manual</td><td class="p-5 text-center text-red-400">✕</td>
+            <td class="p-5 text-center text-[var(--gold)] font-semibold cmp-nexabite-col">✓</td>
+          </tr>
+          <tr class="cmp-row border-b border-[var(--line)]">
+            <td class="p-5 text-[var(--navy)] font-medium">Owner revenue analytics</td>
+            <td class="p-5 text-center text-red-400">✕</td><td class="p-5 text-center text-red-400">✕</td><td class="p-5 text-center text-[var(--muted)]">Basic</td>
+            <td class="p-5 text-center text-[var(--gold)] font-semibold cmp-nexabite-col">✓</td>
+          </tr>
+          <tr class="cmp-row border-b border-[var(--line)]">
+            <td class="p-5 text-[var(--navy)] font-medium">Multi-branch control</td>
+            <td class="p-5 text-center text-red-400">✕</td><td class="p-5 text-center text-red-400">✕</td><td class="p-5 text-center text-[var(--muted)]">Limited</td>
+            <td class="p-5 text-center text-[var(--gold)] font-semibold cmp-nexabite-col">✓</td>
+          </tr>
+          <tr class="cmp-row">
+            <td class="p-5 text-[var(--navy)] font-medium">24/7 AI concierge</td>
+            <td class="p-5 text-center text-red-400">✕</td><td class="p-5 text-center text-red-400">✕</td><td class="p-5 text-center text-red-400">✕</td>
+            <td class="p-5 text-center text-[var(--gold)] font-semibold cmp-nexabite-col">✓</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ 15-DAY TRIAL ============================================================ -->
+<section id="trial" class="py-24 md:py-32 px-6 md:px-10 mesh-navy relative overflow-hidden">
+  <div class="grid-lines absolute inset-0"></div>
+  <div class="max-w-7xl mx-auto relative text-center">
+    <p class="reveal font-mono text-[11px] tracking-[0.3em] text-[var(--goldlight)] uppercase mb-4">15-Day Free Trial</p>
+    <h2 class="reveal reveal-delay-1 font-display text-3xl md:text-5xl font-semibold tracking-tight text-white max-w-3xl mx-auto">Run NexaBite at full capability, on us, for two weeks.</h2>
+
+    <div class="reveal reveal-delay-2 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14 text-left">
+      <div class="glass-navy rounded-2xl p-6"><p class="font-display text-white font-semibold">Free Installation</p><p class="text-white/60 text-sm mt-2">Set up across every branch at no cost.</p></div>
+      <div class="glass-navy rounded-2xl p-6"><p class="font-display text-white font-semibold">Training</p><p class="text-white/60 text-sm mt-2">Your team, onboarded by our specialists.</p></div>
+      <div class="glass-navy rounded-2xl p-6"><p class="font-display text-white font-semibold">Support</p><p class="text-white/60 text-sm mt-2">Direct line to our team throughout the trial.</p></div>
+      <div class="glass-navy rounded-2xl p-6"><p class="font-display text-white font-semibold">AI Setup</p><p class="text-white/60 text-sm mt-2">Menus, preferences, and language models configured for you.</p></div>
+    </div>
+
+    <a href="#contact" class="reveal reveal-delay-3 inline-block btn-gold rounded-full px-9 py-4 text-sm font-semibold mt-14">Start Your 15-Day Trial</a>
+  </div>
+</section>
+
+<!-- ============================================================ TESTIMONIALS ============================================================ -->
+<section class="py-24 md:py-32 px-6 md:px-10 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-[var(--gold)] uppercase mb-4">What Operators Say</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-tight text-[var(--navy)]">Trusted by teams who run hospitality at scale.</h2>
+      <p class="text-[var(--muted)] text-sm mt-4">Illustrative feedback — swap in your own client quotes before launch.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5 mt-14">
+      <div class="reveal card-hover border border-[var(--line)] rounded-2xl p-7">
+        <p class="text-[var(--navy)] text-[15px] leading-relaxed">"Ticket times dropped within the first week. The kitchen dashboard alone paid for the switch."</p>
+        <p class="font-mono text-xs text-[var(--muted)] mt-6 uppercase tracking-wide">General Manager — 5-Star City Hotel</p>
+      </div>
+      <div class="reveal reveal-delay-1 card-hover border border-[var(--line)] rounded-2xl p-7">
+        <p class="text-[var(--navy)] text-[15px] leading-relaxed">"Guests notice the personalization immediately. It feels like the menu already knows them."</p>
+        <p class="font-mono text-xs text-[var(--muted)] mt-6 uppercase tracking-wide">Operations Director — Resort Chain</p>
+      </div>
+      <div class="reveal reveal-delay-2 card-hover border border-[var(--line)] rounded-2xl p-7">
+        <p class="text-[var(--navy)] text-[15px] leading-relaxed">"Running twelve branches from one dashboard changed how we make decisions, not just how we serve."</p>
+        <p class="font-mono text-xs text-[var(--muted)] mt-6 uppercase tracking-wide">Owner — Multi-Branch Restaurant Group</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ROADMAP ============================================================ -->
+<section class="py-24 md:py-32 px-6 md:px-10 bg-[#FAFAFB]">
+  <div class="max-w-7xl mx-auto">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-[var(--gold)] uppercase mb-4">Roadmap</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-tight text-[var(--navy)]">From restaurant AI to global infrastructure.</h2>
+    </div>
+
+    <div class="reveal reveal-delay-1 mt-16 relative">
+      <div class="hidden md:block absolute left-0 right-0 top-6 h-px bg-[var(--line)]"></div>
+      <div class="grid md:grid-cols-5 gap-8 md:gap-4">
+        <div class="relative">
+          <div class="w-3 h-3 rounded-full bg-[var(--gold)] mb-4"></div>
+          <p class="font-display font-semibold text-[var(--navy)]">Restaurant AI</p>
+        </div>
+        <div class="relative">
+          <div class="w-3 h-3 rounded-full bg-[var(--gold)] mb-4"></div>
+          <p class="font-display font-semibold text-[var(--navy)]">Hotel AI</p>
+        </div>
+        <div class="relative">
+          <div class="w-3 h-3 rounded-full bg-[var(--gold)] mb-4"></div>
+          <p class="font-display font-semibold text-[var(--navy)]">Hospitality AI</p>
+        </div>
+        <div class="relative">
+          <div class="w-3 h-3 rounded-full bg-[var(--gold)] mb-4"></div>
+          <p class="font-display font-semibold text-[var(--navy)]">Global Expansion</p>
+        </div>
+        <div class="relative">
+          <div class="w-3 h-3 rounded-full border-2 border-[var(--gold)] bg-white mb-4"></div>
+          <p class="font-display font-semibold text-[var(--navy)]">100 Countries</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ ABOUT ============================================================ -->
+<section id="about" class="py-24 md:py-32 px-6 md:px-10 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <div class="max-w-2xl reveal">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-[var(--gold)] uppercase mb-4">About NexaBite</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-tight text-[var(--navy)]">Simplifying hospitality, one property at a time.</h2>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5 mt-14">
+      <div class="reveal card-hover border border-[var(--line)] rounded-2xl p-8">
+        <p class="font-mono text-xs text-[var(--gold)] uppercase tracking-widest mb-3">Mission</p>
+        <p class="text-[var(--navy)] text-lg font-display leading-snug">To simplify hospitality operations through AI while increasing revenue, improving guest satisfaction, and reducing operational workload.</p>
+      </div>
+      <div class="reveal reveal-delay-1 card-hover border border-[var(--line)] rounded-2xl p-8">
+        <p class="font-mono text-xs text-[var(--gold)] uppercase tracking-widest mb-3">Vision</p>
+        <p class="text-[var(--navy)] text-lg font-display leading-snug">To become the world's leading AI Hospitality Operating System, trusted in over 100 countries.</p>
+      </div>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+      <div class="reveal card-hover border border-[var(--line)] rounded-2xl p-6"><p class="font-display font-semibold text-[var(--navy)]">Innovation</p></div>
+      <div class="reveal reveal-delay-1 card-hover border border-[var(--line)] rounded-2xl p-6"><p class="font-display font-semibold text-[var(--navy)]">Trust</p></div>
+      <div class="reveal reveal-delay-2 card-hover border border-[var(--line)] rounded-2xl p-6"><p class="font-display font-semibold text-[var(--navy)]">Luxury</p></div>
+      <div class="reveal reveal-delay-3 card-hover border border-[var(--line)] rounded-2xl p-6"><p class="font-display font-semibold text-[var(--navy)]">AI First</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CONTACT ============================================================ -->
+<section id="contact" class="py-24 md:py-32 px-6 md:px-10 mesh-navy relative overflow-hidden">
+  <div class="grid-lines absolute inset-0"></div>
+  <div class="max-w-7xl mx-auto relative grid lg:grid-cols-2 gap-14">
+    <div class="reveal">
+      <p class="font-mono text-[11px] tracking-[0.3em] text-[var(--goldlight)] uppercase mb-4">Contact</p>
+      <h2 class="font-display text-3xl md:text-5xl font-semibold tracking-tight text-white">Let's bring NexaBite to your property.</h2>
+      <p class="text-white/65 mt-6 max-w-md leading-relaxed">Tell us about your property and we'll get back within one business day.</p>
+
+      <div class="flex flex-wrap gap-3 mt-9">
+        <a href="mailto:hello@nexabite.ai" class="btn-outline-gold rounded-full px-5 py-2.5 text-sm font-semibold">Book Meeting</a>
+        <a href="mailto:hello@nexabite.ai" class="btn-outline-gold rounded-full px-5 py-2.5 text-sm font-semibold">Schedule Demo</a>
+        <a href="https://wa.me/910000000000" class="btn-outline-gold rounded-full px-5 py-2.5 text-sm font-semibold">WhatsApp</a>
+        <a href="mailto:hello@nexabite.ai" class="btn-outline-gold rounded-full px-5 py-2.5 text-sm font-semibold">Email</a>
+      </div>
+    </div>
+
+    <form id="contactForm" class="reveal reveal-delay-1 glass-navy rounded-2xl p-7 md:p-8 space-y-4">
+      <div>
+        <label class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Name</label>
+        <input required type="text" class="w-full mt-2 bg-white/5 border border-white/15 rounded-lg px-4 py-3 text-white text-sm outline-none focus:border-[var(--gold)]" placeholder="Your name">
+      </div>
+      <div>
+        <label class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Work Email</label>
+        <input required type="email" class="w-full mt-2 bg-white/5 border border-white/15 rounded-lg px-4 py-3 text-white text-sm outline-none focus:border-[var(--gold)]" placeholder="you@company.com">
+      </div>
+      <div>
+        <label class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Property / Company</label>
+        <input type="text" class="w-full mt-2 bg-white/5 border border-white/15 rounded-lg px-4 py-3 text-white text-sm outline-none focus:border-[var(--gold)]" placeholder="Property name">
+      </div>
+      <div>
+        <label class="font-mono text-[10px] text-white/50 uppercase tracking-widest">Message</label>
+        <textarea rows="3" class="w-full mt-2 bg-white/5 border border-white/15 rounded-lg px-4 py-3 text-white text-sm outline-none focus:border-[var(--gold)] resize-none" placeholder="Tell us about your property"></textarea>
+      </div>
+      <button type="submit" class="btn-gold rounded-full w-full py-3.5 text-sm font-semibold">Send Message</button>
+      <p id="formNote" class="text-white/40 text-xs text-center hidden">Thanks — we'll be in touch within one business day.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ============================================================ FOOTER ============================================================ -->
+<footer class="bg-[var(--navy2)] px-6 md:px-10 pt-16 pb-8">
+  <div class="max-w-7xl mx-auto">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-6 gap-8 pb-12 border-b border-white/10">
+      <div class="lg:col-span-2">
+        <div class="flex items-center gap-2.5 mb-4">
+          <span class="w-7 h-7 rounded-lg border border-[var(--gold)]/50 flex items-center justify-center">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--gold)]"></span>
+          </span>
+          <span class="font-display text-white font-semibold">NexaBite</span>
+        </div>
+        <p class="text-white/45 text-sm leading-relaxed max-w-xs">The AI Hospitality Operating System for restaurants, hotels, resorts, and hospitality at every scale.</p>
+      </div>
+      <div>
+        <p class="font-mono text-[10px] text-white/40 uppercase tracking-widest mb-4">Company</p>
+        <ul class="space-y-2.5 text-sm text-white/60">
+          <li><a href="#about" class="hover:text-[var(--goldlight)] transition">About</a></li>
+          <li><a href="#" class="hover:text-[var(--goldlight)] transition">Careers</a></li>
+          <li><a href="#contact" class="hover:text-[var(--goldlight)] transition">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-mono text-[10px] text-white/40 uppercase tracking-widest mb-4">Product</p>
+        <ul class="space-y-2.5 text-sm text-white/60">
+          <li><a href="#product" class="hover:text-[var(--goldlight)] transition">Modules</a></li>
+          <li><a href="#preview" class="hover:text-[var(--goldlight)] transition">Live Preview</a></li>
+          <li><a href="#trial" class="hover:text-[var(--goldlight)] transition">Free Trial</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-mono text-[10px] text-white/40 uppercase tracking-widest mb-4">Solutions</p>
+        <ul class="space-y-2.5 text-sm text-white/60">
+          <li><a href="#industries" class="hover:text-[var(--goldlight)] transition">Industries</a></li>
+          <li><a href="#solutions" class="hover:text-[var(--goldlight)] transition">Customer Journey</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="font-mono text-[10px] text-white/40 uppercase tracking-widest mb-4">Resources</p>
+        <ul class="space-y-2.5 text-sm text-white/60">
+          <li><a href="#" class="hover:text-[var(--goldlight)] transition">Privacy</a></li>
+          <li><a href="#" class="hover:text-[var(--goldlight)] transition">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-8">
+      <p class="text-white/35 text-xs">© 2026 NexaBite. All rights reserved.</p>
+      <p class="font-mono text-[10px] text-white/30 uppercase tracking-widest">AI Hospitality Operating System</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* nav scroll state */
+  const nav = document.getElementById("nav");
+  window.addEventListener("scroll", ()=>{
+    nav.classList.toggle("scrolled", window.scrollY > 40);
+  });
+
+  /* mobile menu */
+  const menuBtn = document.getElementById("menuBtn");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const iconMenu = document.getElementById("iconMenu");
+  const iconClose = document.getElementById("iconClose");
+  let menuOpen = false;
+  menuBtn.addEventListener("click", ()=>{
+    menuOpen = !menuOpen;
+    if(menuOpen){
+      mobileMenu.style.maxHeight = mobileMenu.scrollHeight + "px";
+      mobileMenu.style.opacity = "1";
+    } else {
+      mobileMenu.style.maxHeight = "0px";
+      mobileMenu.style.opacity = "0";
+    }
+    iconMenu.classList.toggle("hidden", menuOpen);
+    iconClose.classList.toggle("hidden", !menuOpen);
+  });
+  document.querySelectorAll(".mobile-link").forEach(a=>{
+    a.addEventListener("click", ()=>{
+      menuOpen = false;
+      mobileMenu.style.maxHeight = "0px";
+      mobileMenu.style.opacity = "0";
+      iconMenu.classList.remove("hidden");
+      iconClose.classList.add("hidden");
+    });
+  });
+
+  /* scroll reveal */
+  const revealEls = document.querySelectorAll(".reveal");
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold:0.12 });
+  revealEls.forEach(el=> io.observe(el));
+
+  /* OS tabs */
+  const tabs = document.querySelectorAll("#osTabs .os-tab");
+  const panels = document.querySelectorAll(".tab-panel");
+  const chromeLabel = document.getElementById("osChromeLabel");
+  const labels = { customer:"customer-app", chat:"ai-chat", kitchen:"kitchen-dashboard", owner:"owner-dashboard", analytics:"analytics" };
+  let autoplayIdx = 0;
+  const order = ["customer","chat","kitchen","owner","analytics"];
+
+  function showTab(key){
+    tabs.forEach(t=> t.classList.toggle("active", t.getAttribute("data-tab")===key));
+    panels.forEach(p=> p.classList.toggle("hidden", p.getAttribute("data-panel")!==key));
+    chromeLabel.textContent = "nexabite-os / " + labels[key];
+    autoplayIdx = order.indexOf(key);
+  }
+  tabs.forEach(tab=>{
+    tab.addEventListener("click", ()=>{
+      showTab(tab.getAttribute("data-tab"));
+      resetAutoplay();
+    });
+  });
+  let autoplayTimer;
+  function resetAutoplay(){
+    clearInterval(autoplayTimer);
+    autoplayTimer = setInterval(()=>{
+      autoplayIdx = (autoplayIdx + 1) % order.length;
+      showTab(order[autoplayIdx]);
+    }, 4200);
+  }
+  resetAutoplay();
+
+  /* animated counters */
+  const counters = document.querySelectorAll(".stat-num[data-count]");
+  const cio = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.getAttribute("data-count"), 10);
+      const prefix = el.getAttribute("data-prefix") || "";
+      const suffix = el.getAttribute("data-suffix") || "";
+      const dur = 1400;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min((now-start)/dur, 1);
+        const eased = 1 - Math.pow(1-p, 3);
+        const val = Math.floor(target * eased);
+        el.textContent = prefix + val.toLocaleString("en-IN") + suffix;
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      cio.unobserve(el);
+    });
+  }, { threshold:0.4 });
+  counters.forEach(c=> cio.observe(c));
+
+  /* contact form (demo only, no backend) */
+  const form = document.getElementById("contactForm");
+  const note = document.getElementById("formNote");
+  form.addEventListener("submit", (e)=>{
+    e.preventDefault();
+    note.classList.remove("hidden");
+    form.reset();
+  });
+})();
+</script>
+</body>
+</html>
